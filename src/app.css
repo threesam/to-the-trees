@@ -1,27 +1,27 @@
+@import 'tailwindcss';
+@config '../tailwind.config.js';
+
 @font-face {
 	font-family: 'American Typewriter';
 	font-display: swap;
-	src: url('$lib/assets/fonts/AmericanTypewriterStd-Light.otf');
+	src: url('./lib/assets/fonts/AmericanTypewriterStd-Light.otf');
 
-	/*  url('$lib/assets/fonts/AmericanTypewriterStd-BdCnd.otf'),
-		url('$lib/assets/fonts/AmericanTypewriterStd-BdIta.otf'), */
-	/* url('$lib/assets/fonts/AmericanTypewriterStd-Bold.otf'), url('$lib/assets/fonts/AmericanTypewriterStd-Cond.otf'),*/
-	/* url('$lib/assets/fonts/AmericanTypewriterStd-LtCnd.otf'),
-		url('$lib/assets/fonts/AmericanTypewriterStd-LtIta.otf'),
-		url('$lib/assets/fonts/AmericanTypewriterStd-MdIta.otf'),
-		url('$lib/assets/fonts/AmericanTypewriterStd-Med.otf'); */
+	/*  url('./lib/assets/fonts/AmericanTypewriterStd-BdCnd.otf'),
+		url('./lib/assets/fonts/AmericanTypewriterStd-BdIta.otf'), */
+	/* url('./lib/assets/fonts/AmericanTypewriterStd-Bold.otf'), url('./lib/assets/fonts/AmericanTypewriterStd-Cond.otf'),*/
+	/* url('./lib/assets/fonts/AmericanTypewriterStd-LtCnd.otf'),
+		url('./lib/assets/fonts/AmericanTypewriterStd-LtIta.otf'),
+		url('./lib/assets/fonts/AmericanTypewriterStd-MdIta.otf'),
+		url('./lib/assets/fonts/AmericanTypewriterStd-Med.otf'); */
 }
 
 @font-face {
 	font-family: 'Montserrat';
 	font-display: swap;
-	src: url('$lib/assets/fonts/Montserrat-VariableFont_wght.ttf'),
-		url('$lib/assets/fonts/Montserrat-Italic-VariableFont_wght.ttf');
+	src:
+		url('./lib/assets/fonts/Montserrat-VariableFont_wght.ttf'),
+		url('./lib/assets/fonts/Montserrat-Italic-VariableFont_wght.ttf');
 }
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
 @layer utilities {
 	.clip-path-top {
@@ -48,4 +48,20 @@
 	h5 {
 		@apply font-display text-xl text-primary;
 	}
+}
+
+.portable-text :is(h1, h2, h3, h4, h5) {
+	@apply pb-2 font-extrabold text-pink-100;
+}
+.portable-text :is(ul, p) {
+	@apply pb-5;
+}
+.portable-text a {
+	@apply border-b-2 border-primary transition-all duration-100;
+}
+.portable-text a:hover {
+	@apply border-transparent pb-1 text-primary;
+}
+.portable-text blockquote {
+	@apply mb-5 mt-8 bg-gray-200 p-5 text-xl text-dark;
 }

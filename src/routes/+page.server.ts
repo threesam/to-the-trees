@@ -1,4 +1,4 @@
-import { getFilm } from '$lib/utils/sanity'
+import { getFilm } from '#lib/utils/sanity.js'
 import { error } from '@sveltejs/kit'
 
 export async function load() {
@@ -12,5 +12,5 @@ export async function load() {
 		}
 	}
 
-	throw error(404)
+	error(404)
 }

@@ -1,5 +1,5 @@
 <script lang="ts">
-	export let items = [] as {
+	type Item = {
 		_id: string
 		image: {
 			asset: {
@@ -8,7 +8,8 @@
 		}
 		url: string
 		title: string
-	}[]
+	}
+	let { items = [] }: { items?: Item[] } = $props()
 </script>
 
 <div class="slider bg-light relative w-full overflow-scroll">
