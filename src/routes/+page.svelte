@@ -1,6 +1,5 @@
 <script lang="ts">
 	import type { PageProps } from './$types'
-	import { onMount } from 'svelte'
 	import PortableText from '#lib/components/PortableText.svelte'
 	import SEO from 'svelte-seo'
 	import { urlFor } from '#lib/utils/sanity.js'
@@ -22,9 +21,10 @@
 			.url()
 	)
 
-	let SketchAsync = $state<typeof import('#lib/components/Sketch.svelte').default>()
-	onMount(async () => {
-		SketchAsync = (await import('#lib/components/Sketch.svelte')).default
+	// The forest starts below the full-height hero. Keep it mounted after the first scroll.
+	let showForest = $state(false)
+	$effect(() => {
+		if (scrollY > 0) showForest = true
 	})
 </script>
 
@@ -91,9 +91,13 @@
 	</section>
 
 	<div class="relative lg:mt-10">
-		{#if SketchAsync}
+		{#if showForest}
 			<div aria-hidden="true" class="absolute inset-0 h-full w-full overflow-hidden">
-				<SketchAsync />
+				{#await import('#lib/components/Sketch.svelte') then forest}
+					<forest.default />
+				{:catch}
+					<!-- The film and its links still work without the decorative background. -->
+				{/await}
 			</div>
 		{/if}
 
