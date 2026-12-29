@@ -63,3 +63,30 @@ test('robots file is served directly and old paths still redirect home', async (
 		expect(response.headers().location).toBe('/')
 	}
 })
+
+test('tracking loads once on production and honors the test opt-out', async ({ page, baseURL }) => {
+	const site = 'https://tothetreesfilm.com'
+	const trackers: string[] = []
+	await page.route('**/*', async (route) => {
+		const url = new URL(route.request().url())
+		if (url.origin === site) {
+			// Use only the local build under the production hostname.
+			const response = await route.fetch({ url: new URL(url.pathname + url.search, baseURL).href })
+			return route.fulfill({ response })
+		}
+		if (url.hostname === 'analytics.sixtom.com') trackers.push(url.href)
+		return route.fulfill({ body: '', contentType: 'application/javascript' })
+	})
+	const script = page.locator('script[data-website-id]')
+	await page.goto(site)
+	await expect(page.locator('canvas')).toBeAttached()
+	await expect(script).toHaveAttribute('data-website-id', '13534da6-ea4a-405e-8065-16c330439c7d')
+	await expect(script).toHaveAttribute('data-do-not-track', 'true')
+	await expect.poll(() => trackers).toEqual(['https://analytics.sixtom.com/script.js'])
+	await page.goto(site + '/?test')
+	await expect(page.locator('canvas')).toBeAttached()
+	await expect(page.locator('#hero img')).toBeAttached()
+	await expect(script).toHaveCount(0)
+	expect(trackers).toHaveLength(1)
+	await page.unrouteAll({ behavior: 'wait' })
+})
