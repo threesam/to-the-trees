@@ -1,38 +1,12 @@
-# create-svelte
+# To the Trees
 
-Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/master/packages/create-svelte);
+Use Node 24.15 or later in the Node 24 series and pnpm 10.29.3. Set PUBLIC_SANITY_PROJECT_ID and PUBLIC_SANITY_DATASET to the public film dataset in a local .env file or the hosting environment.
 
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
-
-```bash
-# create a new project in the current directory
-npm init svelte@next
-
-# create a new project in my-app
-npm init svelte@next my-app
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-> Note: the `@next` is temporary
+Install Chromium with `pnpm exec playwright install chromium`. The browser tests read the public film from Sanity and stub external widgets. Run `pnpm check`, `pnpm lint`, `pnpm test` and `pnpm build` before release. Netlify builds the site with the SvelteKit adapter. Check the film title, watch and support links, trailer and credits on a preview.
 
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-Before creating a production version of your app, install an [adapter](https://kit.svelte.dev/docs#adapters) for your target environment. Then:
-
-```bash
-npm run build
-```
-
-> You can preview the built app with `npm run preview`, regardless of whether you installed an adapter. This should _not_ be used to serve your app in production.
+On the production domain only, Umami tracks the homepage, Watch now with a hero or sticky placement, and Support on Patreon. A click indicates interest. It cannot establish a sale or a pledge. Use `/?test` for a visit that skips the tracker.

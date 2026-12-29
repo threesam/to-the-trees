@@ -2,8 +2,8 @@
 	import P5 from 'p5-svelte'
 	import type { Sketch } from 'p5-svelte'
 
-	let width: number
-	let height: number
+	let width = $state(0)
+	let height = $state(0)
 
 	const sketch: Sketch = (p5) => {
 		p5.disableFriendlyErrors = true
@@ -55,7 +55,7 @@
 
 		function branch(len: number) {
 			p5.push()
-			let isDone
+
 			if (len > minLength) {
 				// const weight = p5.map(len, minLength, maxLength, 1, 5)
 				// p5.strokeWeight(weight)
@@ -67,12 +67,10 @@
 				branch(len * p5.random(0.69, 0.8))
 				p5.rotate(angle * -2)
 				branch(len * p5.random(0.69, 0.8))
-			} else if (!isDone) {
+			} else {
 				p5.fill(0, 13)
 				// p5.rect(0, 0, 10, len)
 				p5.ellipse(0, 0, 10 + p5.random(-5, 5), len)
-
-				isDone = true
 			}
 			p5.pop()
 		}

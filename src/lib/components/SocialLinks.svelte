@@ -6,9 +6,11 @@
 
 	import { scale } from 'svelte/transition'
 
-	export let color = '#b7c6af'
-	export let size = 69
-	export let links: Link[] = []
+	let {
+		color = '#b7c6af',
+		size = 69,
+		links = []
+	}: { color?: string; size?: number; links?: Link[] } = $props()
 
 	import Backstage from './icons/Backstage.svelte'
 	import Facebook from './icons/Facebook.svelte'
@@ -38,7 +40,8 @@
 
 {#if links?.length}
 	<div class="grid grid-cols-3 items-center justify-between gap-5 lg:flex">
-		{#each links as { href, title }, i}
+		{#each links as { href, title }, i (href)}
+			{const Icon = $derived(getIconComponent(title))}
 			<a
 				style={`color: ${color};`}
 				class="flex items-center overflow-hidden rounded-md transition duration-300 hover:scale-90"
@@ -46,7 +49,7 @@
 				{href}
 				aria-label={title}
 			>
-				<svelte:component this={getIconComponent(title)} {color} width={size} height={size} />
+				{#if Icon}<Icon {color} width={size} height={size} />{/if}
 			</a>
 		{/each}
 	</div>
