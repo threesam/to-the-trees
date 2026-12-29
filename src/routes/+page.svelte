@@ -75,6 +75,8 @@
 		<div class="relative z-0 h-full w-full sm:py-10 sm:pr-10 lg:py-20 lg:pr-20">
 			<a
 				href={film.gumroadLink ?? '#'}
+				data-umami-event={film.gumroadLink ? 'Watch now' : undefined}
+				data-umami-event-placement="hero"
 				class="relative z-0 flex h-full w-full items-center justify-center bg-transparent p-5 transition-colors duration-300 hover:bg-primary sm:p-10"
 			>
 				<span class="bg-primary p-3 text-dark text-center sm:p-8 sm:font-bold">
@@ -99,6 +101,8 @@
 			{#if clientHeight && scrollY > clientHeight}
 				<a
 					href={film.gumroadLink ?? '#'}
+					data-umami-event={film.gumroadLink ? 'Watch now' : undefined}
+					data-umami-event-placement="sticky"
 					transition:fade
 					class="w-full fixed h-10 text-center flex justify-center items-center uppercase text-black z-50 bg-primary inset-0"
 				>
@@ -206,6 +210,7 @@
 					you can give to
 					<a
 						class="border-b-2 border-primary hover:border-transparent hover:text-primary"
+						data-umami-event="Support on Patreon"
 						href="https://www.patreon.com/ActOut"
 					>
 						support our work
