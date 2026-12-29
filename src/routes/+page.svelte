@@ -146,7 +146,6 @@
 
 			<div class="w-full flex justify-center items-center flex-col mb-32 aspect-video">
 				<iframe
-					loading="lazy"
 					src="https://player.vimeo.com/video/852357990?h=256ab7e92e"
 					width="1024"
 					height="576"

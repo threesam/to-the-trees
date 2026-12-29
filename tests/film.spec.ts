@@ -11,7 +11,7 @@ for (const width of [320, 375, 1280]) {
 			if (/umami|analytics/.test(url.hostname)) trackers.push(url.hostname)
 			if (url.hostname === '127.0.0.1' || url.hostname === 'cdn.sanity.io') return route.continue()
 			return route.fulfill({
-				body: '',
+				body: url.hostname === 'player.vimeo.com' ? '<button>Play trailer</button>' : '',
 				contentType:
 					route.request().resourceType() === 'script' ? 'application/javascript' : 'text/html'
 			})
@@ -33,7 +33,9 @@ for (const width of [320, 375, 1280]) {
 		await expect(page.locator('canvas')).toBeAttached()
 		const trailer = page.locator('iframe[title="To The Trees Trailer 1"]')
 		await expect(trailer).toHaveAttribute('src', /^https:\/\/player\.vimeo\.com\/video\//)
-		await trailer.scrollIntoViewIfNeeded()
+		await page.keyboard.press('Tab')
+		await expect(trailer.contentFrame().getByRole('button')).toBeFocused()
+		await expect(trailer).toBeInViewport()
 		const sticky = page.getByRole('link', { name: 'watch now', exact: true })
 		await expect(sticky).toBeVisible()
 		await expect(sticky).toHaveAttribute('data-umami-event', 'Watch now')
