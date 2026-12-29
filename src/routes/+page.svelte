@@ -56,7 +56,7 @@
 				class="absolute inset-0 h-full w-full object-cover"
 				src={backgroundImageSrc}
 				fetchpriority="high"
-				alt="homepage hero"
+				alt=""
 			/>
 		{/if}
 
@@ -69,7 +69,7 @@
 				class="flex h-full w-full flex-col items-center justify-center bg-black/70 p-5 sm:border sm:border-r-0 sm:border-primary sm:p-10"
 			>
 				<h1 class="pt-3 text-center text-primary">To The Trees</h1>
-				<div class="block text-center text-5xl text-primary sm:hidden">|</div>
+				<div aria-hidden="true" class="block text-center text-5xl text-primary sm:hidden">|</div>
 			</div>
 		</div>
 		<div class="relative z-0 h-full w-full sm:py-10 sm:pr-10 lg:py-20 lg:pr-20">
@@ -167,7 +167,7 @@
 
 							{#if castMember.name && castMember.link}
 								<a
-									class="h-max w-max border-b border-primary transition-all duration-300 hover:border-transparent hover:tracking-wider hover:text-primary"
+									class="h-max w-max max-w-full [overflow-wrap:anywhere] border-b border-primary transition-all duration-300 hover:border-transparent hover:tracking-wider hover:text-primary"
 									href={castMember.link}
 								>
 									{castMember.name}
@@ -189,7 +189,7 @@
 
 							{#if crewMember.name && crewMember.link}
 								<a
-									class="h-max w-max border-b border-primary transition-all duration-300 hover:border-transparent hover:tracking-wider hover:text-primary"
+									class="h-max w-max max-w-full [overflow-wrap:anywhere] border-b border-primary transition-all duration-300 hover:border-transparent hover:tracking-wider hover:text-primary"
 									href={crewMember.link}
 								>
 									{crewMember.name}

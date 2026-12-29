@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-for (const width of [375, 1280]) {
+for (const width of [320, 375, 1280]) {
 	test(`watch, trailer and support links at ${width}px`, async ({ page }) => {
 		await page.setViewportSize({ width, height: 820 })
 		const trackers: string[] = []
@@ -29,6 +29,7 @@ for (const width of [375, 1280]) {
 		await page.keyboard.press('Tab')
 		await expect(watch).toBeFocused()
 		await expect(page.locator('#hero img')).toBeVisible()
+		await expect(page.locator('#hero img')).toHaveAttribute('alt', '')
 		await expect(page.locator('canvas')).toBeAttached()
 		const trailer = page.locator('iframe[title="To The Trees Trailer 1"]')
 		await expect(trailer).toHaveAttribute('src', /^https:\/\/player\.vimeo\.com\/video\//)
